@@ -1,0 +1,16 @@
+package services;
+
+public class SeatAllocator {
+
+    private static int hall = 1;
+    private static int seat = 1;
+    private static final int MAX_SEATS = 30;
+
+    public static int[] allocateSeat() {
+        if (seat > MAX_SEATS) {
+            hall++;
+            seat = 1;
+        }
+        return new int[]{hall, seat++};
+    }
+}

@@ -1,0 +1,71 @@
+package services;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+
+import database.DBConnection;
+
+public class SeatAllocator {
+
+    private static final int MAX_SEATS = 30;
+
+    public static int[] allocateSeat(String subjectCode) {
+
+        int hall = 1;
+        int seat = 1;
+
+        try (Connection con = DBConnection.getConnection()) {
+
+            // 1️⃣ Check if subject already has a hall
+            String subjectSql = """
+                SELECT hall_no, MAX(seat_no) AS last_seat
+                FROM students
+                WHERE subject_code = ?
+                GROUP BY hall_no
+            """;
+
+            try (PreparedStatement ps = con.prepareStatement(subjectSql)) {
+                ps.setString(1, subjectCode);
+                ResultSet rs = ps.executeQuery();
+
+                if (rs.next()) {
+                    hall = rs.getInt("hall_no");
+                    seat = rs.getInt("last_seat") + 1;
+
+                    if (seat > MAX_SEATS) {
+                        hall = getNextHall(con);
+                        seat = 1;
+                    }
+                    return new int[]{hall, seat};
+                }
+            }
+
+            // 2️⃣ Subject not found → assign new hall
+            hall = getNextHall(con);
+            seat = 1;
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return new int[]{hall, seat};
+    }
+
+    // 🔹 Get next available hall number
+    private static int getNextHall(Connection con) {
+        String sql = "SELECT IFNULL(MAX(hall_no), 0) + 1 AS next_hall FROM students";
+
+        try (PreparedStatement ps = con.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            if (rs.next()) {
+                return rs.getInt("next_hall");
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return 1;
+    }
+}

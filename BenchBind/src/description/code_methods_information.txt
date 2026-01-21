@@ -1,0 +1,79 @@
+Project Title: Digital Exam Hall Seat Allocation System
+
+This file describes the important classes and methods used in the project
+along with their purpose in simple English.
+
+--------------------------------------------------
+1. Class: DBConnection
+--------------------------------------------------
+
+Method: getConnection()
+Description:
+This method is used to establish a connection between the Java application
+and the MySQL database. It returns a Connection object which is used for
+all database operations.
+
+--------------------------------------------------
+2. Class: AdminOperation
+--------------------------------------------------
+
+Method: login(String username, String password)
+Description:
+This method checks whether the entered admin username and password are
+correct. It returns true if login is successful, otherwise false.
+
+--------------------------------------------------
+3. Class: StudentOperation
+--------------------------------------------------
+
+Method: addStudent(Student s)
+Description:
+This method inserts a new student record into the database and allocates
+a seat to the student.
+
+Method: viewStudents()
+Description:
+This method retrieves and displays all student seating records from
+the database.
+
+Method: updateSeat(String rollNo, int hall, int seat)
+Description:
+This method updates the hall number and seat number of a student
+based on the roll number.
+
+Method: deleteStudent(String rollNo)
+Description:
+This method deletes a student record from the database using the roll
+number. If the roll number does not exist, it shows an error message.
+
+Method: resetAll()
+Description:
+This method deletes all student records from the database. It is mainly
+used to reset seating data.
+
+--------------------------------------------------
+4. Class: SeatAllocator
+--------------------------------------------------
+
+Method: allocateSeat(String subjectCode)
+Description:
+This method assigns seats to students based on subject code. Each subject
+is given a separate hall, and seat numbering starts from 1 for a new subject.
+
+Method: getNextHall(Connection con)
+Description:
+This method finds the next available hall number from the database.
+
+--------------------------------------------------
+5. Class: MainApp
+--------------------------------------------------
+
+Method: main(String[] args)
+Description:
+This is the main method of the application. It controls the overall flow
+of the program including admin login, menu display, and calling other
+methods for seat allocation and database operations.
+
+--------------------------------------------------
+End of File
+--------------------------------------------------

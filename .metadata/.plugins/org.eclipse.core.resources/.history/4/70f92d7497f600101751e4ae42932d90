@@ -1,0 +1,31 @@
+package description;
+
+public class Snippet {
+	Project Title: Digital Exam Hall Seat Allocation System
+	
+	Team Members:
+	
+	1. Ram Darekar  
+	   Role: Team Leader  
+	   Description:  
+	   Ram Darekar is the team leader of the project. He worked on the overall project design, database structure, and integration of all modules. He also coordinated the work among team members.
+	
+	2. Nikhil Kale  
+	   Role: Developer  
+	   Description:  
+	   Nikhil Kale worked on the Java coding part of the project. He helped in implementing CRUD operations and menu-driven logic.
+	
+	3. Om Khemnar  
+	   Role: Database Support  
+	   Description:  
+	   Om Khemnar contributed to database design and table creation. He assisted in testing database operations and verifying seat allocation logic.
+	
+	4. Suhas Muthe  
+	   Role: Documentation & Testing  
+	   Description:  
+	   Suhas Muthe worked on project documentation and testing. He helped in preparing explanations, test cases, and checking output correctness.
+	
+	End of File
+	
+}
+

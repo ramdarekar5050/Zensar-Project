@@ -1,0 +1,120 @@
+Project Title: Digital Exam Hall Seat Allocation System
+
+This file explains the database details, CRUD operations,
+and Object-Oriented Programming (OOP) concepts used in the project.
+
+====================================================
+1. DATABASE INFORMATION (MySQL)
+====================================================
+
+Database Name:
+exam_seating
+
+The project uses a MySQL database to store admin login
+details and student exam seat allocation data.
+
+Tables Used:
+
+1) admin
+- admin_id (Primary Key)
+- username
+- password
+
+Purpose:
+This table is used for admin authentication before
+accessing the system.
+
+2) students
+- id (Primary Key)
+- roll_no (Unique)
+- name
+- subject_code
+- hall_no
+- seat_no
+
+Purpose:
+This table stores student details and their allocated
+exam hall and seat numbers.
+
+A unique constraint is applied on hall_no and seat_no
+to avoid duplicate seat allocation.
+
+====================================================
+2. CRUD OPERATIONS
+====================================================
+
+CRUD stands for Create, Read, Update, and Delete.
+All CRUD operations are implemented using JDBC.
+
+CREATE:
+- Add a new student record
+- Allocate hall number and seat number
+- Implemented using INSERT SQL query
+
+READ:
+- View all student seating records
+- Implemented using SELECT SQL query
+
+UPDATE:
+- Update hall number or seat number of a student
+- Implemented using UPDATE SQL query
+- Roll number is used to identify the student
+
+DELETE:
+- Delete a student record using roll number
+- Shows error message if roll number does not exist
+- Implemented using DELETE SQL query
+
+RESET:
+- Delete all student records
+- Used to reset exam seating data
+
+====================================================
+3. OOPS CONCEPTS USED
+====================================================
+
+1) Class and Object:
+- Classes like Student, Admin, DBConnection,
+  StudentOperation, SeatAllocator, and MainApp
+- Objects are created to access methods of these classes
+
+2) Encapsulation:
+- Data members in Student and Admin classes
+  are private
+- Accessed using public getter methods
+
+3) Abstraction:
+- Database logic is hidden inside DAO classes
+  like StudentOperation and AdminOperation
+- MainApp only calls methods without knowing
+  internal SQL details
+
+4) Modularity:
+- Code is divided into different packages:
+  database, databaseoperation, model, services, main
+- This makes the code easy to manage and understand
+
+5) Reusability:
+- Database connection code is reused using
+  DBConnection class
+- Seat allocation logic is reused using SeatAllocator
+
+====================================================
+4. TECHNOLOGIES USED
+====================================================
+
+- Java (Core Java)
+- JDBC
+- MySQL Database
+- Eclipse IDE
+
+====================================================
+5. CONCLUSION
+====================================================
+
+This project demonstrates the practical use of
+Java programming, database connectivity, CRUD operations,
+and OOP concepts to solve a real-world problem of
+exam hall seat allocation in a simple and effective way.
+
+End of File

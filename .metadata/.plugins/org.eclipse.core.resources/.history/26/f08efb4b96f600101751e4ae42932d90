@@ -1,0 +1,7 @@
+The Digital Exam Hall Seat Allocation System is a Java-based console application developed to automatically assign exam hall seats to students. The main purpose of this project is to avoid manual seat allocation, reduce errors, and ensure a fair and organized seating arrangement during examinations.
+
+The system allows an admin to log in and manage student seating details. The admin can add student information such as roll number, name, and subject code. Based on the subject code, the system assigns a separate exam hall for each subject and allocates seat numbers starting from 1 for every new subject. This helps in avoiding confusion and mixing of students from different subjects.
+
+All student and admin data is stored in a MySQL database, and the project supports CRUD operations (Create, Read, Update, and Delete). The admin can view seating details, update seat or hall numbers, delete student records, or reset all data when required. Proper validation is implemented to handle cases such as invalid login, duplicate seats, or deleting non-existing records.
+
+Overall, this project demonstrates the use of Core Java, JDBC, database connectivity, object-oriented programming concepts, and logical problem-solving. It provides a simple nd effective solution for managing exam hall seating in an organized and reliable way.
